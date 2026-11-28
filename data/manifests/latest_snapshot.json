@@ -1,0 +1,14 @@
+{
+  "snapshot_id": "SNAP-NYC-20261128101222",
+  "created_at": "2026-11-28T10:12:22.325927+00:00",
+  "city_id": "nyc",
+  "raw_record_count": 8340,
+  "normalized_record_count": 8340,
+  "anomalies_evaluated": 7937,
+  "anomalies_detected": 17,
+  "emerging_events_count": 6,
+  "duration_seconds": 1.72,
+  "model_version": "1.0.0",
+  "taxonomy_version": "1.0.0",
+  "status": "published"
+}
