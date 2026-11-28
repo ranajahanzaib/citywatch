@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "name": "Standard Urban Anomaly Detection Configuration",
+  "baselines": {
+    "robust_rolling": {
+      "trailing_days": 28,
+      "min_observations": 14,
+      "scale_multiplier": 1.4826,
+      "exclude_eval_day": true
+    },
+    "seasonal_naive": {
+      "comparable_weeks": 4,
+      "same_weekday_weight": 1.0
+    },
+    "seasonal_decomposition": {
+      "period": 7,
+      "robust": true
+    },
+    "negative_binomial": {
+      "alpha": 0.1,
+      "prediction_interval_alpha": 0.05
+    }
+  },
+  "anomaly_thresholds": {
+    "robust_z_threshold": 2.5,
+    "min_absolute_excess": 3.0,
+    "min_relative_deviation": 0.35,
+    "sparse_count_threshold": 5.0,
+    "extreme_z_threshold": 4.5
+  },
+  "citywide_adjustment": {
+    "enabled": true,
+    "exclude_focal_area": true,
+    "min_citywide_volume": 20,
+    "damping_factor": 0.85
+  },
+  "severity_weights": {
+    "statistical_deviation": 0.3,
+    "relative_increase": 0.2,
+    "absolute_excess": 0.2,
+    "persistence": 0.15,
+    "spatial_extent": 0.1,
+    "recent_acceleration": 0.05
+  },
+  "severity_bands": {
+    "normal": [0, 24.9],
+    "elevated": [25.0, 49.9],
+    "moderate": [50.0, 69.9],
+    "high": [70.0, 84.9],
+    "exceptional": [85.0, 100.0]
+  },
+  "spatial_clustering": {
+    "h3_k_ring": 1,
+    "max_temporal_gap_days": 2,
+    "min_cluster_size_cells": 1,
+    "min_cluster_severity": 35.0
+  },
+  "change_point": {
+    "min_size": 7,
+    "penalty": "bic",
+    "jump": 1
+  }
+}

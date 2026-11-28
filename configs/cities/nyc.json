@@ -1,0 +1,53 @@
+{
+  "city_id": "nyc",
+  "name": "New York City",
+  "state": "NY",
+  "country": "USA",
+  "timezone": "America/New_York",
+  "coordinates": {
+    "center": [-73.98513, 40.748817],
+    "default_zoom": 11,
+    "min_zoom": 9,
+    "max_zoom": 17,
+    "bounds": [-74.25909, 40.477399, -73.700272, 40.917577]
+  },
+  "boroughs": [
+    { "id": "MN", "name": "Manhattan", "fips": "061" },
+    { "id": "BK", "name": "Brooklyn", "fips": "047" },
+    { "id": "QN", "name": "Queens", "fips": "081" },
+    { "id": "BX", "name": "Bronx", "fips": "005" },
+    { "id": "SI", "name": "Staten Island", "fips": "085" }
+  ],
+  "h3": {
+    "supported_resolutions": [6, 7, 8, 9],
+    "default_resolution": 8,
+    "resolution_scales": {
+      "6": "Citywide District (~36 km²)",
+      "7": "Community Level (~5.1 km²)",
+      "8": "Neighborhood Cell (~0.73 km²)",
+      "9": "Block Cluster (~0.10 km²)"
+    }
+  },
+  "data_sources": {
+    "primary_311": {
+      "endpoint": "https://data.cityofnewyork.us/resource/erm2-nwe9.json",
+      "dataset_id": "erm2-nwe9",
+      "coverage": "2020-present",
+      "date_field": "created_date",
+      "lat_field": "latitude",
+      "lon_field": "longitude",
+      "category_field": "complaint_type",
+      "descriptor_field": "descriptor",
+      "borough_field": "borough"
+    },
+    "historical_311": {
+      "endpoint": "https://data.cityofnewyork.us/resource/76ig-c548.json",
+      "dataset_id": "76ig-c548",
+      "coverage": "2010-2019"
+    },
+    "boundaries_nta": {
+      "endpoint": "https://data.cityofnewyork.us/resource/9nt8-h7nd.geojson",
+      "dataset_id": "9nt8-h7nd"
+    }
+  }
+}

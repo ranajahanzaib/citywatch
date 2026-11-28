@@ -1,0 +1,163 @@
+{
+  "version": "1.0.0",
+  "taxonomy_name": "NYC 311 Standard Taxonomy",
+  "category_families": [
+    {
+      "id": "noise",
+      "name": "Noise",
+      "description": "Residential, commercial, street, and vehicle noise complaints",
+      "color": "#F6A84B",
+      "patterns": [
+        "NOISE",
+        "LOUD MUSIC",
+        "BAR/RESTAURANT",
+        "PARTY",
+        "ENGINE",
+        "CAR HORN"
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "description": "Water leaks, water pressure, hydrant issues, and quality",
+      "color": "#478FE8",
+      "patterns": [
+        "WATER",
+        "LEAK",
+        "HYDRANT",
+        "DIRTY WATER",
+        "NO WATER",
+        "PRESSURE"
+      ]
+    },
+    {
+      "id": "sanitation",
+      "name": "Sanitation",
+      "description": "Illegal dumping, missed garbage collection, dirty conditions, recycling",
+      "color": "#58D5C9",
+      "patterns": [
+        "DIRTY",
+        "GARBAGE",
+        "RECYCLING",
+        "DUMPING",
+        "LITTER",
+        "TRASH",
+        "RODENT",
+        "RAT"
+      ]
+    },
+    {
+      "id": "streets",
+      "name": "Streets",
+      "description": "Potholes, street condition, road cave-in, sidewalk defects",
+      "color": "#E5A93C",
+      "patterns": [
+        "POTHOLE",
+        "STREET CONDITION",
+        "HIGHWAY",
+        "CAVE-IN",
+        "SIDEWALK",
+        "ROADWAY"
+      ]
+    },
+    {
+      "id": "housing",
+      "name": "Housing",
+      "description": "Heating, hot water, plumbing, paint/plaster, building maintenance",
+      "color": "#F05C62",
+      "patterns": [
+        "HEAT",
+        "HOT WATER",
+        "PAINT",
+        "PLUMBING",
+        "ELEVATOR",
+        "MOLD",
+        "HOUSING",
+        "RESIDENTIAL"
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure",
+      "description": "Street lights, traffic signals, power lines, public structures",
+      "color": "#A074C4",
+      "patterns": [
+        "STREET LIGHT",
+        "TRAFFIC SIGNAL",
+        "SIGN",
+        "POLE",
+        "MANHOLE",
+        "BRIDGE"
+      ]
+    },
+    {
+      "id": "sewer",
+      "name": "Sewer",
+      "description": "Sewer backups, catch basin clogged, odor, street flooding",
+      "color": "#657487",
+      "patterns": ["SEWER", "CATCH BASIN", "FLOODING", "DRAIN", "WASTEWATER"]
+    },
+    {
+      "id": "environment",
+      "name": "Environment",
+      "description": "Air quality, chemical odors, chemical spills, asbestos",
+      "color": "#63C382",
+      "patterns": [
+        "AIR QUALITY",
+        "ODOR",
+        "CHEMICAL",
+        "ASBESTOS",
+        "SMOKE",
+        "POLLUTION"
+      ]
+    },
+    {
+      "id": "transportation",
+      "name": "Transportation",
+      "description": "Blocked driveways, illegal parking, abandoned vehicles, transit obstruction",
+      "color": "#3B82F6",
+      "patterns": [
+        "BLOCKED DRIVEWAY",
+        "ILLEGAL PARKING",
+        "DERELICT VEHICLE",
+        "TRAFFIC",
+        "BUS STOP"
+      ]
+    },
+    {
+      "id": "parks",
+      "name": "Parks",
+      "description": "Damaged trees, dead branches, park maintenance, playgrounds",
+      "color": "#10B981",
+      "patterns": ["TREE", "PARK", "PLAYGROUND", "BRANCH", "WOOD", "PRUNING"]
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "description": "General non-emergency municipal inquiries and unclassified requests",
+      "color": "#91A0B3",
+      "patterns": []
+    }
+  ],
+  "exact_overrides": {
+    "HEAT/HOT WATER": "housing",
+    "HEATING": "housing",
+    "PLUMBING": "housing",
+    "PAINT/PLASTER": "housing",
+    "WATER LEAK": "water",
+    "DIRTY CONDITIONS": "sanitation",
+    "RODENT": "sanitation",
+    "MISSED COLLECTION": "sanitation",
+    "STREET CONDITION": "streets",
+    "POTHOLE": "streets",
+    "STREET LIGHT CONDITION": "infrastructure",
+    "TRAFFIC SIGNAL CONDITION": "infrastructure",
+    "SEWER BACKUP": "sewer",
+    "CATCH BASIN CLOGGED": "sewer",
+    "BLOCKED DRIVEWAY": "transportation",
+    "ILLEGAL PARKING": "transportation",
+    "DAMAGED TREE": "parks",
+    "DEAD TREE": "parks",
+    "AIR QUALITY": "environment"
+  }
+}
