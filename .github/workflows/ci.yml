@@ -1,4 +1,4 @@
-name: CI
+name: CityWatch CI
 
 on:
   push:
@@ -7,27 +7,76 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  backend-ci:
+    name: Backend CI & Scientific Validation
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "latest"
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install Python Dependencies
+        run: |
+          uv venv
+          uv pip install -e . "pytest>=8.3.0" "ruff>=0.7.0"
+
+      - name: Lint and Format Checks (Ruff)
+        run: |
+          .venv/bin/ruff check .
+
+      - name: Run Backend Unit & Integration Tests
+        run: |
+          PYTHONPATH=python:apps/api .venv/bin/pytest tests/
+
+      - name: Execute Scientific Benchmark & Evaluation Experiments
+        run: |
+          PYTHONPATH=python:apps/api .venv/bin/python experiments/run_evaluation.py
+
+  frontend-ci:
+    name: Frontend CI & Production Build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20]
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Set up Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ matrix.node-version }}
+          cache: "pnpm"
 
-      # Uncomment and adjust the steps below to match your project's setup
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
 
-      # - name: Install dependencies
-      #   run: npm ci
+      - name: Lint Frontend
+        run: pnpm --filter @citywatch/web lint
 
-      # - name: Lint
-      #   run: npm run lint
+      - name: Run Frontend Unit Tests
+        run: pnpm --filter @citywatch/web test
 
-      # - name: Run tests
-      #   run: npm test
+      - name: Build Shared Types Package
+        run: pnpm --filter @citywatch/shared-types build
 
-      # - name: Build
-      #   run: npm run build
+      - name: Build Web Application
+        run: pnpm --filter @citywatch/web build
