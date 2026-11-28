@@ -3,7 +3,7 @@
 import { H3HexagonData } from "@citywatch/shared-types";
 import { Deck } from "@deck.gl/core";
 import { H3HexagonLayer } from "@deck.gl/geo-layers";
-import maplibregl from "maplibre-gl";
+import { Map as MapLibreMap, NavigationControl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import { useExplorerStore } from "../stores/useExplorerStore";
@@ -64,7 +64,7 @@ export function DeckMap({
 }: DeckMapProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const deckCanvasRef = useRef<HTMLCanvasElement>(null);
-  const mapRef = useRef<maplibregl.Map | null>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
   const deckRef = useRef<Deck | null>(null);
 
   const {
@@ -85,16 +85,14 @@ export function DeckMap({
     if (!mapContainerRef.current) return;
 
     // Dark cartographic baseline style powered by OpenStreetMap tiles (free, public, no API key required)
-    const map = new maplibregl.Map({
+    const map = new MapLibreMap({
       container: mapContainerRef.current,
       style: {
         version: 8,
         sources: {
           "osm-tiles": {
             type: "raster",
-            tiles: [
-              "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-            ],
+            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
             tileSize: 256,
             attribution: "© OpenStreetMap contributors",
           },
@@ -117,7 +115,7 @@ export function DeckMap({
     });
 
     map.addControl(
-      new maplibregl.NavigationControl({ visualizePitch: true }),
+      new NavigationControl({ visualizePitch: true }),
       "top-right",
     );
     mapRef.current = map;
