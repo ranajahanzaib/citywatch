@@ -72,5 +72,26 @@ yarn-error.log*
 
 # Python
 venv
+.venv
+__pycache__
+*.pyc
+
+# CityWatch data files
+data/raw/*
+!data/raw/.gitkeep
+data/normalized/*
+!data/normalized/.gitkeep
+data/aggregates/*
+!data/aggregates/.gitkeep
+data/anomalies/*
+!data/anomalies/.gitkeep
+data/events/*
+!data/events/.gitkeep
 
 PLAN.md
+
+
+reference-design/
+
+.pytest_cache
+.ruff_cache
